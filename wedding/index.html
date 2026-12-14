@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balogun Favour | Wedding Film Editor</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=1">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png?v=1">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="Balogun Favour edits cinematic wedding films: highlight films, full ceremony edits, teasers and engagement videos. Send your footage from anywhere in the world. Check your date on WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Balogun Favour | Wedding films, beautifully edited">
+<meta property="og:description" content="Cinematic wedding highlight films, ceremony edits and teasers. Send your footage, relive your day.">
+<meta property="og:image" content="https://favourbalogun.vercel.app/assets/land_poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://favourbalogun.vercel.app/">
+<link rel="canonical" href="https://favourbalogun.vercel.app/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f8f4ec}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+a{color:#1f3a2e}a:hover{color:#8a6a32}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-0.01em}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.rise{animation:rise 1.2s ease both}.drift{animation:drift 6s ease-in-out infinite}
+.mq{display:flex;width:max-content;animation:mq 40s linear infinite}
+.lift{transition:transform .35s ease,box-shadow .35s ease}.lift:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(31,58,46,.14)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b8945a;outline-offset:3px}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+@media (max-width:640px){.m-hide{display:none!important}.m-stack{grid-template-columns:minmax(0,1fr)!important}.m-2col{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.m-auto{aspect-ratio:auto!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+
+<div style="background: #f8f4ec; color: #1f2a24; font-family: Jost, system-ui, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: clip">
+
+<!-- HEADER -->
+<header style="position: sticky; top: 0; z-index: 40; background: rgba(248,244,236,.92); backdrop-filter: blur(10px); border-bottom: 1px solid #e7dccb">
+<nav style="max-width: 1240px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #1f3a2e">
+<img src="assets/me.png" alt="" style="width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #b8945a">
+<span style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 24px; line-height: 1">Favour Balogun<br><span style="font-family: Jost, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .08em; color: #6e5a3a">Wedding films</span></span>
+</a>
+<a href="#book" style="text-decoration: none; background: #1f3a2e; color: #f8f4ec; font-weight: 500; font-size: 15px; padding: 12px 22px; border-radius: 999px">Check your date</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="top" style="position: relative; min-height: 640px; display: grid; place-items: center; overflow: hidden; background: #1f3a2e">
+<video data-hero-video src="assets/hero.mp4" poster="assets/hero_poster.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(18,32,25,.58)"></div>
+<div class="rise" style="position: relative; z-index: 2; max-width: 900px; padding: 120px 24px; text-align: center; color: #f8f4ec">
+<p style="margin: 0 0 18px; font-size: 14px; font-weight: 500; letter-spacing: .14em; color: #e6d3ad">Wedding film editor · Balogun Favour</p>
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: clamp(46px, 7vw, 96px); line-height: 1; letter-spacing: -0.01em">Your love story,<br><em style="font-weight: 500">beautifully told.</em></h1>
+<p style="margin: 24px auto 0; max-width: 560px; font-size: 19px; color: #e9e2d4">You lived the day. I turn your footage into a film you’ll watch on every anniversary, and share with the people who couldn’t be there.</p>
+<div style="margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+<a href="#book" style="text-decoration: none; background: #b8945a; color: #17251e; font-weight: 600; padding: 16px 30px; border-radius: 999px">Check your date</a>
+<a href="#films" style="text-decoration: none; border: 1.5px solid #e6d3ad; color: #f8f4ec; font-weight: 500; padding: 15px 28px; border-radius: 999px">Watch the films</a>
+</div>
+</div>
+</section>
+
+<!-- WORDS STRIP -->
+<section aria-label="What I create" style="background: #b8945a; color: #17251e; padding: 16px 0; overflow: hidden">
+<div class="mq" style="font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600; font-size: 26px; white-space: nowrap">
+<span style="padding: 0 18px">Highlight films ✦ Ceremony edits ✦ Wedding teasers ✦ Engagement films ✦ Same-day reels ✦ Colour grading ✦ Highlight films ✦ Ceremony edits ✦ Wedding teasers ✦ Engagement films ✦ Same-day reels ✦ Colour grading ✦</span>
+<span style="padding: 0 18px">Highlight films ✦ Ceremony edits ✦ Wedding teasers ✦ Engagement films ✦ Same-day reels ✦ Colour grading ✦ Highlight films ✦ Ceremony edits ✦ Wedding teasers ✦ Engagement films ✦ Same-day reels ✦ Colour grading ✦</span>
+</div>
+</section>
+
+<!-- INTRO -->
+<section style="padding: 110px 24px">
+<div style="max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; align-items: center" class="m-stack">
+<img class="drift" src="assets/headshot.jpg" alt="Balogun Favour" style="width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 6px solid #fff; box-shadow: 0 20px 50px rgba(31,58,46,.18); justify-self: center">
+<div>
+<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.2; color: #1f3a2e">“I don’t just cut footage together. I find the glance, the laugh and the tear that make your day yours, and build the film around them.”</p>
+<p style="margin: 18px 0 0; font-weight: 500; color: #6e5a3a">Balogun Favour, wedding film editor</p>
+</div>
+</div>
+</section>
+
+<!-- FILMS -->
+<section id="films" style="padding: 0 24px 110px">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 36px">
+<h2 style="margin: 0; font-size: clamp(38px, 5vw, 64px); line-height: 1; color: #1f3a2e">Wedding films</h2>
+<p style="margin: 0; max-width: 400px; color: #5b5146">A few love stories I’ve had the honour of editing. Press play, sound on.</p>
+</div>
+<video src="assets/land.mp4" poster="assets/land_poster.jpg" controls playsinline preload="none" style="display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; background: #17251e; object-fit: cover; box-shadow: 0 30px 70px rgba(31,58,46,.18)"></video>
+<div style="margin-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #1f3a2e">Palace wedding · Highlight film</strong><span style="color: #6e5a3a">1 minute 6 seconds</span></div>
+<div style="margin-top: 44px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: start" class="m-stack">
+<figure style="margin: 0"><video src="assets/v1.mp4" poster="assets/v1_poster.jpg" controls playsinline preload="none" style="display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; background: #17251e; object-fit: cover"></video><figcaption style="margin-top: 10px"><strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #1f3a2e">The wedding day</strong><br><span style="font-size: 14px; color: #6e5a3a">Vertical reel with captions</span></figcaption></figure>
+<figure style="margin: 0"><video src="assets/v2.mp4" poster="assets/v2_poster.jpg" controls playsinline preload="none" style="display: block; width: 100%; aspect-ratio: 9 / 16; border-radius: 18px; background: #17251e; object-fit: cover"></video><figcaption style="margin-top: 10px"><strong style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 22px; color: #1f3a2e">The first look</strong><br><span style="font-size: 14px; color: #6e5a3a">Vertical reel</span></figcaption></figure>
+<div style="aspect-ratio: 9 / 16; border-radius: 18px; background: #1f3a2e; color: #f1ebdf; padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px" class="m-auto">
+<p style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-size: 34px; line-height: 1.1; color: #f8f4ec">Your wedding could be the next film here.</p>
+<p style="margin: 0; color: #cfd9d2; font-size: 16px">Reels like these are made for Instagram, TikTok and WhatsApp status, so your guests can relive the day too.</p>
+<a href="#book" style="align-self: flex-start; text-decoration: none; background: #b8945a; color: #17251e; font-weight: 600; padding: 13px 22px; border-radius: 999px">Check your date</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section style="background: #1f3a2e; color: #f1ebdf; padding: 110px 24px">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 style="margin: 0 0 14px; font-size: clamp(38px, 5vw, 64px); line-height: 1; color: #f8f4ec">What I create</h2>
+<p style="margin: 0 0 48px; max-width: 560px; color: #cfd9d2">Send me your raw footage from any camera. I handle the story, music, colour and sound.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: #3d5a4c; border: 1px solid #3d5a4c; border-radius: 22px; overflow: hidden" class="m-stack">
+<div style="background: #1f3a2e; padding: 32px"><h3 style="margin: 0 0 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #e6d3ad">Highlight film</h3><p style="margin: 0; color: #cfd9d2; font-size: 16px">Your whole day in 3 to 8 cinematic minutes, cut to music with your vows woven in.</p></div>
+<div style="background: #1f3a2e; padding: 32px"><h3 style="margin: 0 0 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #e6d3ad">Full ceremony edit</h3><p style="margin: 0; color: #cfd9d2; font-size: 16px">Every vow, reading and speech, multi-camera and cleanly edited to keep forever.</p></div>
+<div style="background: #1f3a2e; padding: 32px"><h3 style="margin: 0 0 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #e6d3ad">Teasers and reels</h3><p style="margin: 0; color: #cfd9d2; font-size: 16px">A 60-second teaser and vertical reels for Instagram, TikTok and WhatsApp status.</p></div>
+<div style="background: #1f3a2e; padding: 32px"><h3 style="margin: 0 0 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #e6d3ad">Engagement and pre-wedding</h3><p style="margin: 0; color: #cfd9d2; font-size: 16px">Your proposal or pre-wedding shoot turned into a short love film for your invitations.</p></div>
+<div style="background: #1f3a2e; padding: 32px"><h3 style="margin: 0 0 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #e6d3ad">Colour and sound</h3><p style="margin: 0; color: #cfd9d2; font-size: 16px">Warm, filmic colour grading and clean audio, so every scene looks and sounds its best.</p></div>
+<div style="background: #1f3a2e; padding: 32px"><h3 style="margin: 0 0 8px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 28px; color: #e6d3ad">Editing for videographers</h3><p style="margin: 0; color: #cfd9d2; font-size: 16px">Overloaded this season? I edit in your style so you can deliver on time.</p></div>
+</div>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section style="padding: 110px 24px">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 style="margin: 0 0 44px; font-size: clamp(38px, 5vw, 64px); line-height: 1; color: #1f3a2e; text-align: center">From footage to forever</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px" class="m-stack">
+<div style="border-top: 2px solid #b8945a; padding-top: 18px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #b8945a; line-height: 1">1</span><h3 style="margin: 10px 0 6px; font-size: 19px; color: #1f3a2e">Check your date</h3><p style="margin: 0; color: #5b5146; font-size: 16px">Message me on WhatsApp with your wedding date and the package you want.</p></div>
+<div style="border-top: 2px solid #b8945a; padding-top: 18px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #b8945a; line-height: 1">2</span><h3 style="margin: 10px 0 6px; font-size: 19px; color: #1f3a2e">Send your footage</h3><p style="margin: 0; color: #5b5146; font-size: 16px">Share it with Google Drive or WeTransfer, plus any songs or moments you love.</p></div>
+<div style="border-top: 2px solid #b8945a; padding-top: 18px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #b8945a; line-height: 1">3</span><h3 style="margin: 10px 0 6px; font-size: 19px; color: #1f3a2e">Watch your first cut</h3><p style="margin: 0; color: #5b5146; font-size: 16px">I send a private preview and adjust it with your notes.</p></div>
+<div style="border-top: 2px solid #b8945a; padding-top: 18px"><span style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 44px; font-weight: 600; color: #b8945a; line-height: 1">4</span><h3 style="margin: 10px 0 6px; font-size: 19px; color: #1f3a2e">Relive it forever</h3><p style="margin: 0; color: #5b5146; font-size: 16px">You get your final film in full HD or 4K, ready to share and keep.</p></div>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section aria-label="Moments" style="padding: 0 24px 110px">
+<div style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px" class="m-2col">
+<img src="assets/g_rings.jpg" alt="Bride and groom showing their wedding rings" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; display: block">
+<img src="assets/g_aisle.jpg" alt="Couple walking back down the aisle under falling petals" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; display: block; margin-top: 40px">
+<img src="assets/g_stairs.jpg" alt="Groom kissing the bride on a palace staircase" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; display: block">
+<img src="assets/g_firstlook.jpg" alt="Bride and groom embracing at their first look" loading="lazy" style="width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; display: block; margin-top: 40px">
+</div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" style="background: #efe6d8; padding: 110px 24px">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 style="margin: 0 0 12px; font-size: clamp(38px, 5vw, 64px); line-height: 1; color: #1f3a2e; text-align: center">Packages</h2>
+<p style="margin: 0 auto 48px; max-width: 520px; text-align: center; color: #5b5146">Choose a package, or message me for a custom quote.</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch" class="m-stack">
+<div class="lift" style="background: #f8f4ec; border: 1px solid #ddd0bc; border-radius: 24px; padding: 34px; display: flex; flex-direction: column">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; color: #1f3a2e">Essential</h3>
+<p style="margin: 4px 0 18px; color: #6e5a3a">The story of your day</p>
+<p style="margin: 0 0 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; font-weight: 600; color: #1f3a2e; line-height: 1">$200</p>
+<ul style="margin: 0 0 26px; padding-left: 20px; display: grid; gap: 7px; color: #3d3a33; flex: 1"><li>3 to 5 minute highlight film</li><li>Licensed music</li><li>Colour grading</li><li>2 rounds of revisions</li><li>Delivered in 10 days</li></ul>
+<a href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%27m%20interested%20in%20the%20Essential%20wedding%20film%20package" style="text-align: center; text-decoration: none; border: 1.5px solid #1f3a2e; color: #1f3a2e; font-weight: 500; padding: 14px; border-radius: 999px">Choose Essential</a>
+</div>
+<div class="lift" style="background: #1f3a2e; color: #f1ebdf; border-radius: 24px; padding: 34px; display: flex; flex-direction: column; position: relative">
+<span style="position: absolute; top: -13px; left: 34px; background: #b8945a; color: #17251e; font-size: 13px; font-weight: 600; padding: 5px 14px; border-radius: 999px">Most loved</span>
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; color: #e6d3ad">Signature</h3>
+<p style="margin: 4px 0 18px; color: #cfd9d2">Film, ceremony and teaser</p>
+<p style="margin: 0 0 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; font-weight: 600; color: #f8f4ec; line-height: 1">$450</p>
+<ul style="margin: 0 0 26px; padding-left: 20px; display: grid; gap: 7px; flex: 1"><li>5 to 8 minute highlight film</li><li>Full ceremony and speeches edit</li><li>60-second teaser for social media</li><li>3 rounds of revisions</li><li>Delivered in 14 days</li></ul>
+<a href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%27m%20interested%20in%20the%20Signature%20wedding%20film%20package" style="text-align: center; text-decoration: none; background: #b8945a; color: #17251e; font-weight: 600; padding: 15px; border-radius: 999px">Choose Signature</a>
+</div>
+<div class="lift" style="background: #f8f4ec; border: 1px solid #ddd0bc; border-radius: 24px; padding: 34px; display: flex; flex-direction: column">
+<h3 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 32px; color: #1f3a2e">Heirloom</h3>
+<p style="margin: 4px 0 18px; color: #6e5a3a">Everything, beautifully kept</p>
+<p style="margin: 0 0 20px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 48px; font-weight: 600; color: #1f3a2e; line-height: 1">$750</p>
+<ul style="margin: 0 0 26px; padding-left: 20px; display: grid; gap: 7px; color: #3d3a33; flex: 1"><li>Cinematic 8 to 12 minute film</li><li>Ceremony, speeches and reception edits</li><li>Teaser plus 3 vertical reels</li><li>Engagement or pre-wedding film</li><li>Unlimited revisions, 4K delivery</li></ul>
+<a href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%27m%20interested%20in%20the%20Heirloom%20wedding%20film%20package" style="text-align: center; text-decoration: none; border: 1.5px solid #1f3a2e; color: #1f3a2e; font-weight: 500; padding: 14px; border-radius: 999px">Choose Heirloom</a>
+</div>
+</div>
+<p style="margin: 22px 0 0; text-align: center; font-size: 13px; color: #6e5a3a">Sample prices, edit to your own rates.</p>
+</div>
+</section>
+
+<!-- BOOK -->
+<section id="book" style="padding: 110px 24px">
+<div style="max-width: 1000px; margin: 0 auto; background: #fff; border: 1px solid #e7dccb; border-radius: 32px; padding: clamp(24px, 4vw, 56px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; box-shadow: 0 30px 70px rgba(31,58,46,.08)" class="m-stack">
+<div>
+<h2 style="margin: 0; font-size: clamp(36px, 4.4vw, 54px); line-height: 1; color: #1f3a2e">Check your date</h2>
+<p style="margin: 16px 0 0; color: #5b5146">Tell me your wedding date and package. Your message opens in WhatsApp, ready to send, and I usually reply within minutes.</p>
+<p style="margin: 22px 0 0; color: #1f3a2e; font-weight: 500">WhatsApp: +234 903 713 8041<br>Email: balogunfavour2026@gmail.com</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<label style="display: grid; gap: 6px; font-weight: 500; color: #1f3a2e">Your names<input type="text" placeholder="e.g. Ada and Tunde" onInput="{{setNames}}" style="font: 16px Jost, sans-serif; padding: 13px 14px; border: 1px solid #cdbfa8; border-radius: 12px; background: #fdfbf7; color: #1f2a24"></label>
+<label style="display: grid; gap: 6px; font-weight: 500; color: #1f3a2e">Wedding date<input type="date" onInput="{{setDate}}" style="font: 16px Jost, sans-serif; padding: 12px 14px; border: 1px solid #cdbfa8; border-radius: 12px; background: #fdfbf7; color: #1f2a24"></label>
+<label style="display: grid; gap: 6px; font-weight: 500; color: #1f3a2e">Package<select onChange="{{setPack}}" style="font: 16px Jost, sans-serif; padding: 13px 14px; border: 1px solid #cdbfa8; border-radius: 12px; background: #fdfbf7; color: #1f2a24"><option>Signature</option><option>Essential</option><option>Heirloom</option><option>Custom quote</option></select></label>
+<a href="{{bookHref}}" style="margin-top: 6px; text-align: center; text-decoration: none; background: #1f3a2e; color: #f8f4ec; font-weight: 600; padding: 16px; border-radius: 999px">Send on WhatsApp</a>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section style="padding: 0 24px 110px">
+<div style="max-width: 860px; margin: 0 auto">
+<h2 style="margin: 0 0 30px; font-size: clamp(38px, 5vw, 60px); line-height: 1; color: #1f3a2e; text-align: center">Questions couples ask</h2>
+<details style="border-bottom: 1px solid #ddd0bc; padding: 20px 0"><summary style="font-weight: 500; font-size: 19px; color: #1f3a2e">Do you film the wedding too?</summary><p style="margin: 10px 0 0; color: #5b5146">I specialise in editing. Your videographer, a friend or family films the day, and I turn that footage into your film. I also edit for videographers who need extra hands.</p></details>
+<details style="border-bottom: 1px solid #ddd0bc; padding: 20px 0"><summary style="font-weight: 500; font-size: 19px; color: #1f3a2e">How do I send my footage?</summary><p style="margin: 10px 0 0; color: #5b5146">Upload it to Google Drive, Dropbox or WeTransfer and send me the link. Footage from phones, DSLRs and drones all works.</p></details>
+<details style="border-bottom: 1px solid #ddd0bc; padding: 20px 0"><summary style="font-weight: 500; font-size: 19px; color: #1f3a2e">How long does editing take?</summary><p style="margin: 10px 0 0; color: #5b5146">10 to 14 days for most packages from when I receive all footage. Teasers can be ready sooner if you need something to share right away.</p></details>
+<details style="border-bottom: 1px solid #ddd0bc; padding: 20px 0"><summary style="font-weight: 500; font-size: 19px; color: #1f3a2e">Can I choose the music?</summary><p style="margin: 10px 0 0; color: #5b5146">Yes. Send songs you love and I’ll match them, or I’ll pick licensed music that fits your story so your film can be shared without copyright blocks.</p></details>
+<details style="border-bottom: 1px solid #ddd0bc; padding: 20px 0"><summary style="font-weight: 500; font-size: 19px; color: #1f3a2e">How do payment and refunds work?</summary><p style="margin: 10px 0 0; color: #5b5146">50% to book your editing slot and 50% when you approve the final film. If I can’t deliver, you get a full refund for any work not completed.</p></details>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #17251e; color: #e9e2d4; padding: 90px 24px 36px">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 style="margin: 0; max-width: 760px; font-size: clamp(40px, 5.6vw, 76px); line-height: 1; color: #f8f4ec">Let’s make the film you’ll watch for the rest of your lives.</h2>
+<div style="margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px">
+<a href="https://wa.me/2349037138041" style="text-decoration: none; background: #b8945a; color: #17251e; font-weight: 600; padding: 16px 28px; border-radius: 999px">Chat on WhatsApp</a>
+<a href="mailto:balogunfavour2026@gmail.com" style="text-decoration: none; border: 1.5px solid #b8945a; color: #f8f4ec; font-weight: 500; padding: 15px 26px; border-radius: 999px">balogunfavour2026@gmail.com</a>
+</div>
+<div style="margin-top: 70px; padding-top: 26px; border-top: 1px solid #34483d; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; font-size: 15px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 22px">
+<a href="https://www.instagram.com/ai_videocreator2b/" style="color: #e6d3ad">Instagram</a>
+<a href="https://www.facebook.com/profile.php?id=100079490413795" style="color: #e6d3ad">Facebook</a>
+<a href="https://www.behance.net/Favourt3ch" style="color: #e6d3ad">Behance</a>
+<a href="https://balogunfavour.vercel.app" style="color: #e6d3ad">AI videos and websites</a>
+</div>
+<p style="margin: 0; display: flex; align-items: center; gap: 10px"><img src="assets/me.png" alt="" style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover">© 2026 Balogun Favour · Wedding film editor</p>
+</div>
+</div>
+</footer>
+
+<!-- WHATSAPP -->
+<div style="position: fixed; right: 20px; bottom: 20px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px">
+<sc-if value="{{chatOpen}}" hint-placeholder-val="{{ false }}">
+<div style="width: min(320px, calc(100vw - 40px)); background: #fff; border-radius: 20px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.25)">
+<div style="background: #075e54; color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 10px">
+<img src="assets/me.png" alt="" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover">
+<div style="flex: 1"><strong style="display: block">Favour</strong><span style="font-size: 13px; opacity: .85">Wedding film editor</span></div>
+<button type="button" onClick="{{toggleChat}}" aria-label="Close chat" style="border: 0; background: transparent; color: #fff; width: 44px; height: 44px; font-size: 22px; cursor: pointer">×</button>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 9px; background: #efe7dc">
+<p style="margin: 0; background: #fff; padding: 11px 13px; border-radius: 4px 14px 14px 14px; font-size: 15px">Congratulations! How can I help with your wedding film?</p>
+<a href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%27d%20like%20to%20check%20your%20availability%20for%20my%20wedding%20film" style="align-self: flex-end; text-decoration: none; background: #dcf8c6; color: #1f2a24; padding: 9px 13px; border-radius: 14px 4px 14px 14px; font-size: 15px">Check my date</a>
+<a href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20what%20are%20your%20wedding%20editing%20prices%3F" style="align-self: flex-end; text-decoration: none; background: #dcf8c6; color: #1f2a24; padding: 9px 13px; border-radius: 14px 4px 14px 14px; font-size: 15px">What are your prices?</a>
+<a href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%20have%20wedding%20footage%20I%20need%20edited" style="align-self: flex-end; text-decoration: none; background: #dcf8c6; color: #1f2a24; padding: 9px 13px; border-radius: 14px 4px 14px 14px; font-size: 15px">I have footage to edit</a>
+</div>
+</div>
+</sc-if>
+<button type="button" onClick="{{toggleChat}}" aria-label="Chat with Favour on WhatsApp" style="width: 62px; height: 62px; border-radius: 50%; border: 0; background: #25d366; cursor: pointer; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.25)">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+</button>
+</div>
+
+</div>
+</template>
+<noscript><p style="padding:24px">Please turn on JavaScript to view this site, or message me on WhatsApp: +234 903 713 8041.</p></noscript>
+<script>
+/* Tiny renderer: fills the page template with live values and keeps it in sync. */
+(function () {
+  var HOLE = /\{\{\s*([^}]+?)\s*\}\}/g;
+  var WHOLE = /^\{\{\s*([^}]+?)\s*\}\}$/;
+
+  function literal(path) {
+    if (path === 'true') return { v: true };
+    if (path === 'false') return { v: false };
+    if (/^-?\d+(\.\d+)?$/.test(path)) return { v: Number(path) };
+    return null;
+  }
+  function lookup(scope, path) {
+    var lit = literal(path);
+    if (lit) return lit.v;
+    var parts = path.split('.');
+    var s = scope;
+    while (s && !(parts[0] in s.vars)) s = s.parent;
+    if (!s) return undefined;
+    var v = s.vars[parts[0]];
+    for (var i = 1; i < parts.length && v != null; i++) v = v[parts[i]];
+    return v;
+  }
+  function str(v) { return v == null ? '' : String(v); }
+  function interp(tpl, scope) { return tpl.replace(HOLE, function (_, p) { return str(lookup(scope, p)); }); }
+  function key(v) { return JSON.stringify(v, function (k, x) { return typeof x === 'function' ? undefined : x; }); }
+
+  /* compile a template fragment into nodes + bindings */
+  function build(tplNodes, scope) {
+    var frag = document.createDocumentFragment();
+    var binds = [];
+    tplNodes.forEach(function (n) { frag.appendChild(walk(n, scope, binds)); });
+    return { frag: frag, binds: binds };
+  }
+
+  function walk(node, scope, binds) {
+    if (node.nodeType === 3) {
+      var t = document.createTextNode('');
+      if (HOLE.test(node.nodeValue)) {
+        HOLE.lastIndex = 0;
+        var b = { type: 'text', el: t, tpl: node.nodeValue, scope: scope };
+        binds.push(b); update(b);
+      } else t.nodeValue = node.nodeValue;
+      HOLE.lastIndex = 0;
+      return t;
+    }
+    if (node.nodeType !== 1) return node.cloneNode(true);
+    var tag = node.tagName.toLowerCase();
+    if (tag === 'sc-if' || tag === 'sc-for') {
+      var frag = document.createDocumentFragment();
+      var start = document.createComment(tag), end = document.createComment('/' + tag);
+      frag.appendChild(start); frag.appendChild(end);
+      var kids = Array.prototype.slice.call(node.childNodes);
+      var m = WHOLE.exec((node.getAttribute(tag === 'sc-if' ? 'value' : 'list') || '').trim());
+      var bnd = { type: tag, start: start, end: end, kids: kids, path: m ? m[1] : 'false', as: node.getAttribute('as') || 'item', scope: scope, children: [], last: undefined };
+      binds.push(bnd);
+      return frag;
+    }
+    var el = (node.namespaceURI && node.namespaceURI !== 'http://www.w3.org/1999/xhtml') ? document.createElementNS(node.namespaceURI, node.localName) : document.createElement(tag);
+    Array.prototype.forEach.call(node.attributes, function (a) {
+      var name = a.name, val = a.value;
+      if (name.indexOf('hint-') === 0) return;
+      var whole = WHOLE.exec(val.trim());
+      if (/^on[a-z]+$/i.test(name) && whole) {
+        var ev = name.slice(2).toLowerCase();
+        var bb = { type: 'event', scope: scope, path: whole[1] };
+        binds.push(bb);
+        el.addEventListener(ev, function (e) { var f = lookup(bb.scope, bb.path); if (typeof f === 'function') f(e); });
+        return;
+      }
+      if (val.indexOf('{{') >= 0) {
+        var b = { type: 'attr', el: el, name: name, tpl: val, scope: scope };
+        binds.push(b); update(b);
+      } else el.setAttribute(name, val);
+    });
+    if (tag === 'video') {
+      ['controls', 'playsinline', 'muted', 'loop', 'autoplay'].forEach(function (p) { if (node.hasAttribute(p)) el[p === 'playsinline' ? 'playsInline' : p] = true; });
+    }
+    Array.prototype.forEach.call(node.childNodes, function (c) { el.appendChild(walk(c, scope, binds)); });
+    return el;
+  }
+
+  function clear(b) {
+    var n = b.start.nextSibling;
+    while (n && n !== b.end) { var nx = n.nextSibling; n.parentNode.removeChild(n); n = nx; }
+    b.children = [];
+  }
+  function insert(b, frag) { b.end.parentNode.insertBefore(frag, b.end); }
+
+  function update(b) {
+    if (b.type === 'text') { b.el.nodeValue = interp(b.tpl, b.scope); return; }
+    if (b.type === 'attr') {
+      var w = WHOLE.exec(b.tpl.trim());
+      var v = w ? lookup(b.scope, w[1]) : interp(b.tpl, b.scope);
+      if (v === false || v == null) b.el.removeAttribute(b.name); else b.el.setAttribute(b.name, str(v));
+      return;
+    }
+    if (b.type === 'event') return;
+    if (!b.start.parentNode) return;
+    if (b.type === 'sc-if') {
+      var on = !!lookup(b.scope, b.path);
+      if (on !== b.last) {
+        clear(b);
+        if (on) { var r = build(b.kids, b.scope); insert(b, r.frag); b.children = r.binds; b.children.forEach(update); }
+        b.last = on;
+      } else if (on) b.children.forEach(update);
+      return;
+    }
+    if (b.type === 'sc-for') {
+      var list = lookup(b.scope, b.path) || [];
+      var k = key(list);
+      if (k !== b.last) {
+        clear(b);
+        b.items = [];
+        list.forEach(function (item, i) {
+          var vars = {}; vars[b.as] = item; vars.$index = i;
+          var sc = { vars: vars, parent: b.scope };
+          b.items.push(sc);
+          var r = build(b.kids, sc); insert(b, r.frag);
+          b.children = b.children.concat(r.binds);
+        });
+        b.children.forEach(update);
+        b.last = k;
+      } else {
+        list.forEach(function (item, i) { if (b.items[i]) b.items[i].vars[b.as] = item; });
+        b.children.forEach(update);
+      }
+    }
+  }
+
+  window.mountDC = function (Component, tplEl, root) {
+    var comp = new Component({});
+    var top = { vars: {}, parent: null };
+    var binds = [], queued = false;
+    comp.setState = function (o) {
+      var patch = typeof o === 'function' ? o(this.state, this.props) : o;
+      this.state = Object.assign({}, this.state, patch);
+      if (!queued) { queued = true; requestAnimationFrame(render); }
+    };
+    comp.forceUpdate = function () { if (!queued) { queued = true; requestAnimationFrame(render); } };
+    function render() {
+      queued = false;
+      top.vars = comp.renderVals() || {};
+      binds.forEach(update);
+    }
+    top.vars = comp.renderVals() || {};
+    var r = build(Array.prototype.slice.call(tplEl.content.childNodes), top);
+    root.appendChild(r.frag);
+    binds = r.binds;
+    binds.forEach(update);
+    if (comp.componentDidMount) comp.componentDidMount();
+  };
+  window.DCLogic = function DCLogic(props) { this.props = props || {}; this.state = {}; };
+})();
+
+</script>
+<script>
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { chatOpen: false, names: '', date: '', pack: 'Signature' }; }
+  renderVals() {
+    const st = this.state;
+    let when = '';
+    if (st.date) { const p = st.date.split('-'); const m = ['January','February','March','April','May','June','July','August','September','October','November','December']; when = Number(p[2]) + ' ' + m[Number(p[1]) - 1] + ' ' + p[0]; }
+    const msg = 'Hi Favour' + (st.names ? ', this is ' + st.names : '') + '. I would like the ' + st.pack + ' wedding film package' + (when ? ' for our wedding on ' + when : '') + '. Are you available?';
+    return {
+      chatOpen: st.chatOpen,
+      toggleChat: () => this.setState({ chatOpen: !this.state.chatOpen }),
+      setNames: (e) => this.setState({ names: e.target.value }),
+      setDate: (e) => this.setState({ date: e.target.value }),
+      setPack: (e) => this.setState({ pack: e.target.value }),
+      bookHref: 'https://wa.me/2349037138041?text=' + encodeURIComponent(msg)
+    };
+  }
+}
+
+mountDC(Component, document.getElementById('tpl'), document.getElementById('app'));
+(function(){var v=document.querySelector('[data-hero-video]');if(!v)return;v.muted=true;v.defaultMuted=true;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();return}var p=v.play();if(p&&p.catch)p.catch(function(){});})();
+</script>
+</body>
+</html>

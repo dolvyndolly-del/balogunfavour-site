@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/wedding", "destination": "https://favourbalogun.vercel.app/", "permanent": false },
+    { "source": "/wedding/:path*", "destination": "https://favourbalogun.vercel.app/", "permanent": false }
+  ]
+}
