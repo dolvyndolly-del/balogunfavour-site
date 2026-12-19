@@ -39,6 +39,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #e3
 h2{text-transform:uppercase;letter-spacing:-0.01em}
 @keyframes blink{50%{opacity:0}}.caret{animation:blink 1s steps(1) infinite}
 summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+@keyframes scrollpage{0%,6%{transform:translateY(0)}94%,100%{transform:translateY(calc(-100% + var(--fh)))}}
+.shot{--fh:440px;height:var(--fh);overflow:hidden;position:relative;background:#f6f1e7}
+.shot img{width:100%;display:block;animation:scrollpage var(--d,20s) ease-in-out infinite alternate;will-change:transform}
+.shot:hover img{animation-play-state:paused}
+@keyframes popin{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}.popin{animation:popin .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(227,38,47,.5)}50%{box-shadow:0 0 0 14px rgba(227,38,47,0)}}.glow{animation:glow 2.4s ease-in-out infinite}
+.cd-box{min-width:76px}
 @media (max-width:640px){
 h2{font-size:clamp(26px,8vw,36px)!important}
 .m-hide{display:none!important}
@@ -50,6 +57,7 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 .m-2col{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
 .m-2col h3,.m-2col figcaption strong{font-size:13px!important;overflow-wrap:anywhere}.m-2col p,.m-2col span{font-size:12px!important}
 .m-2col article>div:last-child{padding:12px!important}
+.shot{--fh:380px}.cd-box{min-width:0!important;flex:1}.cd-num{font-size:25px!important}.deal-h{font-size:9vw!important}.deal-sub{font-size:5vw!important}.cd-row{gap:6px!important}.cd-box{padding:12px 3px!important}.offer-bar{font-size:13px!important}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -63,6 +71,9 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 
 <!-- NAV -->
 <header style="position: sticky; top: 0; z-index: 40; background: rgba(13,7,8,.88); backdrop-filter: blur(12px); border-bottom: 1px solid #3a1418">
+<sc-if value="{{offerOn}}" hint-placeholder-val="{{ true }}">
+<a href="#deal" class="offer-bar" style="display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 12px; background: #e3262f; color: #ffffff; padding: 9px 16px; font-weight: 700; font-size: 14px; text-decoration: none; text-align: center"><span>December deal: 30% off every video and website</span><span class="m-hide" style="opacity: .85">Ends in {{cdShort}}</span><span style="background: #ffffff; color: #e3262f; border-radius: 999px; padding: 3px 12px">Claim it</span></a>
+</sc-if>
 <nav style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px">
 <a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #f6f1e7">
 <img src="assets/me.png" alt="Balogun Favour, home" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid #e3262f; display: block">
@@ -112,8 +123,8 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 <!-- SERVICES STRIP -->
 <section aria-label="What I make" style="background: #e3262f; color: #f6f1e7; padding: 20px 0; overflow: hidden; transform: rotate(1deg); margin: 18px -20px 0; border-top: 1px solid #341418; border-bottom: 1px solid #341418">
 <div class="mqr" style="font-family: Syne, sans-serif; font-weight: 700; font-size: 24px; white-space: nowrap">
-<span style="padding: 0 20px">Brand promos <span style="color: #ffffff">✦</span> 3D animation <span style="color: #ffffff">✦</span> Proposal videos <span style="color: #ffffff">✦</span> Shopify stores <span style="color: #ffffff">✦</span> WordPress sites <span style="color: #ffffff">✦</span> Wix design <span style="color: #ffffff">✦</span> Email marketing <span style="color: #ffffff">✦</span></span>
-<span style="padding: 0 20px">Brand promos <span style="color: #ffffff">✦</span> 3D animation <span style="color: #ffffff">✦</span> Proposal videos <span style="color: #ffffff">✦</span> Shopify stores <span style="color: #ffffff">✦</span> WordPress sites <span style="color: #ffffff">✦</span> Wix design <span style="color: #ffffff">✦</span> Email marketing <span style="color: #ffffff">✦</span></span>
+<span style="padding: 0 20px">Brand promos <span style="color: #ffffff">✦</span> 3D animation <span style="color: #ffffff">✦</span> Proposal videos <span style="color: #ffffff">✦</span> Shopify stores <span style="color: #ffffff">✦</span> WordPress sites <span style="color: #ffffff">✦</span> Wix design <span style="color: #ffffff">✦</span> Real estate tours <span style="color: #ffffff">✦</span></span>
+<span style="padding: 0 20px">Brand promos <span style="color: #ffffff">✦</span> 3D animation <span style="color: #ffffff">✦</span> Proposal videos <span style="color: #ffffff">✦</span> Shopify stores <span style="color: #ffffff">✦</span> WordPress sites <span style="color: #ffffff">✦</span> Wix design <span style="color: #ffffff">✦</span> Real estate tours <span style="color: #ffffff">✦</span></span>
 </div>
 </section>
 
@@ -151,11 +162,11 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 <div style="flex: 1 1 480px; min-width: 0">
 <p style="margin: 0 0 12px; color: #ff5a60; font-weight: 700">About me</p>
 <h2 style="margin: 0; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(34px, 4.6vw, 60px); line-height: 1">Who is Favour?</h2>
-<p style="margin: 20px 0 0; color: #e9dfdf; font-size: 18px; max-width: 580px">I help businesses get seen and get paid. I create AI videos in every style, from 3D Pixar-style characters to realistic brand ads, then build the website or online store that turns that attention into sales, and the emails that bring customers back.</p>
+<p style="margin: 20px 0 0; color: #e9dfdf; font-size: 18px; max-width: 580px">I help businesses get seen and get paid. I create AI videos in every style, from 3D Pixar-style characters to realistic brand ads, then build the website or online store that turns that attention into sales.</p>
 <div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 28px">
 <p style="margin: 0; padding: 12px 0; border-bottom: 1px solid #341418"><span style="color: #b9a7a8">Full name</span><br><strong>Balogun Favour</strong></p>
 <p style="margin: 0; padding: 12px 0; border-bottom: 1px solid #341418"><span style="color: #b9a7a8">Based in</span><br><strong>Nigeria, working worldwide</strong></p>
-<p style="margin: 0; padding: 12px 0; border-bottom: 1px solid #341418"><span style="color: #b9a7a8">Services</span><br><strong>AI video, websites, email marketing</strong></p>
+<p style="margin: 0; padding: 12px 0; border-bottom: 1px solid #341418"><span style="color: #b9a7a8">Services</span><br><strong>AI video and websites</strong></p>
 <p style="margin: 0; padding: 12px 0; border-bottom: 1px solid #341418"><span style="color: #b9a7a8">WhatsApp</span><br><strong>+234 903 713 8041</strong></p>
 <p style="margin: 0; padding: 12px 0; border-bottom: 1px solid #341418"><span style="color: #b9a7a8">Available on</span><br><strong>Upwork and Fiverr</strong></p>
 <p style="margin: 0; padding: 12px 0; border-bottom: 1px solid #341418"><span style="color: #b9a7a8">Response time</span><br><strong>Usually within minutes</strong></p>
@@ -220,6 +231,20 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 <figure style="margin: 0"><div style="border-radius: 22px; overflow: hidden; border: 1px solid #4a1a1f; background: #000"><video src="assets/video-bear.mp4" poster="assets/video-bear.jpg" controls="" playsinline="" preload="none" muted="" loop="" autoplay="" style="width: 100%; aspect-ratio: 9 / 16; display: block; object-fit: cover; background: #000"></video></div><figcaption style="margin-top: 12px"><strong style="display: block; font-family: Syne, sans-serif; font-size: 17px; text-transform: uppercase">Cookie bear</strong><span style="font-size: 14px; color: #b9a7a8">3D Pixar-style character</span></figcaption></figure>
 <figure style="margin: 0"><div style="border-radius: 22px; overflow: hidden; border: 1px solid #4a1a1f; background: #000"><video src="assets/video-anime.mp4" poster="assets/video-anime.jpg" controls="" playsinline="" preload="none" style="width: 100%; aspect-ratio: 9 / 16; display: block; object-fit: cover; background: #000"></video></div><figcaption style="margin-top: 12px"><strong style="display: block; font-family: Syne, sans-serif; font-size: 17px; text-transform: uppercase">Late for school</strong><span style="font-size: 14px; color: #b9a7a8">Anime short story</span></figcaption></figure>
 <figure style="margin: 0"><div style="border-radius: 22px; overflow: hidden; border: 1px solid #4a1a1f; background: #000"><video src="assets/video-lovestory.mp4" poster="assets/video-lovestory.jpg" controls="" playsinline="" preload="none" style="width: 100%; aspect-ratio: 9 / 16; display: block; object-fit: cover; background: #000"></video></div><figcaption style="margin-top: 12px"><strong style="display: block; font-family: Syne, sans-serif; font-size: 17px; text-transform: uppercase">Love story app ad</strong><span style="font-size: 14px; color: #b9a7a8">Realistic AI storytelling</span></figcaption></figure>
+</div>
+<div id="real-estate" style="margin-top: 90px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 30px">
+<div><span style="display: inline-block; background: #3a1418; color: #ff5a60; font-size: 13px; font-weight: 700; padding: 7px 13px; border-radius: 999px">New</span>
+<h3 style="margin: 14px 0 0; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(28px, 3.6vw, 46px); line-height: 1; text-transform: uppercase">Real estate AI videos</h3>
+<p style="margin: 12px 0 0; max-width: 520px; color: #b9a7a8">Property tours, listing reels and agent intros that help homes sell faster on Instagram, TikTok and YouTube.</p></div>
+<a class="btn" href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%20want%20a%20real%20estate%20AI%20video%20for%20my%20listing" style="text-decoration: none; background: #e3262f; color: #ffffff; font-weight: 700; padding: 15px 24px; border-radius: 999px">Order a property video</a>
+</div>
+<div class="m-2col" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px">
+<figure style="margin: 0"><div style="border-radius: 22px; overflow: hidden; border: 1px solid #4a1a1f; background: #000"><video src="assets/re1.mp4" poster="assets/re1_poster.jpg" controls playsinline preload="none" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover"></video></div><figcaption style="margin-top: 12px"><strong style="display: block; font-family: Syne, sans-serif; font-size: 17px">Townhouse walkthrough</strong><span style="font-size: 14px; color: #b9a7a8">Agent-led listing tour</span></figcaption></figure>
+<figure style="margin: 0"><div style="border-radius: 22px; overflow: hidden; border: 1px solid #4a1a1f; background: #000"><video src="assets/re2.mp4" poster="assets/re2_poster.jpg" controls playsinline preload="none" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover"></video></div><figcaption style="margin-top: 12px"><strong style="display: block; font-family: Syne, sans-serif; font-size: 17px">Family home tour</strong><span style="font-size: 14px; color: #b9a7a8">Room-by-room reel</span></figcaption></figure>
+<figure style="margin: 0"><div style="border-radius: 22px; overflow: hidden; border: 1px solid #4a1a1f; background: #000"><video src="assets/re3.mp4" poster="assets/re3_poster.jpg" controls playsinline preload="none" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover"></video></div><figcaption style="margin-top: 12px"><strong style="display: block; font-family: Syne, sans-serif; font-size: 17px">Waterfront luxury listing</strong><span style="font-size: 14px; color: #b9a7a8">Aerial views and captions</span></figcaption></figure>
+<figure style="margin: 0"><div style="border-radius: 22px; overflow: hidden; border: 1px solid #4a1a1f; background: #000"><video src="assets/re4.mp4" poster="assets/re4_poster.jpg" controls playsinline preload="none" style="display: block; width: 100%; aspect-ratio: 9 / 16; object-fit: cover"></video></div><figcaption style="margin-top: 12px"><strong style="display: block; font-family: Syne, sans-serif; font-size: 17px">New-build showcase</strong><span style="font-size: 14px; color: #b9a7a8">Agent intro and tour</span></figcaption></figure>
+</div>
 </div>
 </div>
 </section>
@@ -347,6 +372,23 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 </div>
 </section>
 
+<!-- WEBSITES -->
+<section id="websites" style="padding: 40px 0 110px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px; margin-bottom: 40px">
+<div><p style="margin: 0 0 12px; color: #ff5a60; font-weight: 700">Web design</p>
+<h2 style="margin: 0; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(34px, 4.6vw, 60px); line-height: 1">Websites I’ve built</h2>
+<p style="margin: 14px 0 0; max-width: 520px; color: #b9a7a8">Each preview scrolls the full page from top to bottom. Hover to pause.</p></div>
+<a class="btn" href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%20want%20a%20website%20like%20the%20ones%20on%20your%20portfolio" style="text-decoration: none; border: 2px solid #f0444b; color: #f6f1e7; font-weight: 700; padding: 13px 22px; border-radius: 999px">Get a website like this</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<article class="card" style="background: #1a0b0d; border: 1px solid #341418; border-radius: 26px; overflow: hidden"><div style="display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #241012; border-bottom: 1px solid #341418"><span style="width: 10px; height: 10px; border-radius: 50%; background: #e3262f"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #e8b04a"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #3fb950"></span><span style="margin-left: 10px; flex: 1; min-width: 0; background: #0d0708; color: #b9a7a8; font-size: 12px; padding: 5px 12px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Aurelle · luxury villas</span></div><div class="shot"><img src="assets/web_aurelle.jpg" alt="Full page of the Aurelle luxury villas website" loading="lazy" style="--d: 16s"></div><div style="padding: 20px 22px 24px"><span style="font-size: 13px; font-weight: 700; color: #ff5a60">Real estate · Property listing</span><h3 style="margin: 6px 0 0; font-family: Syne, sans-serif; font-size: 21px">Aurelle luxury villas</h3><p style="margin: 8px 0 0; font-size: 15px; color: #b9a7a8">A listing page with photo gallery, floor plans, payment plan and a private viewing scheduler.</p></div></article>
+<article class="card" style="background: #1a0b0d; border: 1px solid #341418; border-radius: 26px; overflow: hidden"><div style="display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #241012; border-bottom: 1px solid #341418"><span style="width: 10px; height: 10px; border-radius: 50%; background: #e3262f"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #e8b04a"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #3fb950"></span><span style="margin-left: 10px; flex: 1; min-width: 0; background: #0d0708; color: #b9a7a8; font-size: 12px; padding: 5px 12px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Keystone · property management</span></div><div class="shot"><img src="assets/web_keystone.jpg" alt="Full page of the Keystone property management website" loading="lazy" style="--d: 34s"></div><div style="padding: 20px 22px 24px"><span style="font-size: 13px; font-weight: 700; color: #ff5a60">Real estate · Landing page</span><h3 style="margin: 6px 0 0; font-family: Syne, sans-serif; font-size: 21px">Keystone property management</h3><p style="margin: 8px 0 0; font-size: 15px; color: #b9a7a8">A full landing page for a property platform: features, portfolio, pricing, FAQ and demo booking.</p></div></article>
+<article class="card" style="background: #1a0b0d; border: 1px solid #341418; border-radius: 26px; overflow: hidden"><div style="display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: #241012; border-bottom: 1px solid #341418"><span style="width: 10px; height: 10px; border-radius: 50%; background: #e3262f"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #e8b04a"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #3fb950"></span><span style="margin-left: 10px; flex: 1; min-width: 0; background: #0d0708; color: #b9a7a8; font-size: 12px; padding: 5px 12px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">favourbalogun.vercel.app</span></div><div class="shot"><img src="assets/web_wedding.jpg" alt="Full page of the Wedding film editor website" loading="lazy" style="--d: 26s"></div><div style="padding: 20px 22px 24px"><span style="font-size: 13px; font-weight: 700; color: #ff5a60">Personal brand · Live site</span><h3 style="margin: 6px 0 0; font-family: Syne, sans-serif; font-size: 21px">Wedding film editor</h3><p style="margin: 8px 0 0; font-size: 15px; color: #b9a7a8">A video-first site with packages, a booking form that opens WhatsApp, and policies.</p><a href="https://favourbalogun.vercel.app" target="_blank" rel="noopener" style="display: inline-block; margin-top: 12px; font-weight: 700">Visit live site</a></div></article>
+</div>
+</div>
+</section>
+
 <!-- PRIORITY STATEMENT -->
 <section style="padding: 110px 0 100px; position: relative; overflow: hidden">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; text-align: center">
@@ -408,6 +450,30 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 </div>
 </section>
 
+<!-- DECEMBER DEAL -->
+<sc-if value="{{offerOn}}" hint-placeholder-val="{{ true }}">
+<section id="deal" style="padding: 30px 0 110px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
+<div style="position: relative; overflow: hidden; background: #e3262f; color: #ffffff; border-radius: 36px; padding: clamp(26px, 5vw, 64px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 40px; align-items: center">
+<span aria-hidden="true" style="position: absolute; right: -40px; top: -70px; font-family: Syne, sans-serif; font-weight: 800; font-size: 300px; line-height: 1; color: rgba(255,255,255,.08); pointer-events: none">30%</span>
+<div style="position: relative">
+<span style="display: inline-block; background: #0d0708; color: #ffffff; font-size: 13px; font-weight: 700; padding: 7px 14px; border-radius: 999px">December only</span>
+<h2 class="deal-h" style="margin: 18px 0 0; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(44px, 4.8vw, 68px); line-height: .9; white-space: nowrap">30% OFF</h2>
+<p class="deal-sub" style="margin: 6px 0 0; font-family: Syne, sans-serif; font-weight: 800; font-size: clamp(22px, 2.4vw, 32px); text-transform: uppercase; line-height: 1.05">on everything</p>
+<p style="margin: 18px 0 0; font-size: 19px; max-width: 480px; color: #fff3f3">Every AI video, real estate tour and website package. Message me before 31 December to lock in your 30% discount.</p>
+<p style="margin: 14px 0 0; font-weight: 700">Basic AI video: <span style="text-decoration: line-through; opacity: .7">$150</span> $105 · Business website: <span style="text-decoration: line-through; opacity: .7">$600</span> $420</p>
+</div>
+<div style="position: relative">
+<p style="margin: 0 0 12px; font-weight: 700">Offer ends in</p>
+<div class="cd-row" style="display: flex; gap: 10px"><div class="cd-box" style="background: #0d0708; border-radius: 18px; padding: 14px 10px; text-align: center"><span class="cd-num" style="display: block; font-family: Syne, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums">{{cdD}}</span><span style="font-size: 12px; font-weight: 700; color: #ff8a8f">days</span></div><div class="cd-box" style="background: #0d0708; border-radius: 18px; padding: 14px 10px; text-align: center"><span class="cd-num" style="display: block; font-family: Syne, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums">{{cdH}}</span><span style="font-size: 12px; font-weight: 700; color: #ff8a8f">hours</span></div><div class="cd-box" style="background: #0d0708; border-radius: 18px; padding: 14px 10px; text-align: center"><span class="cd-num" style="display: block; font-family: Syne, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums">{{cdM}}</span><span style="font-size: 12px; font-weight: 700; color: #ff8a8f">minutes</span></div><div class="cd-box" style="background: #0d0708; border-radius: 18px; padding: 14px 10px; text-align: center"><span class="cd-num" style="display: block; font-family: Syne, sans-serif; font-weight: 800; font-size: 40px; line-height: 1; color: #ffffff; font-variant-numeric: tabular-nums">{{cdS}}</span><span style="font-size: 12px; font-weight: 700; color: #ff8a8f">seconds</span></div></div>
+<a class="btn glow" href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%20want%20to%20claim%20the%2030%25%20December%20discount" style="display: block; margin-top: 22px; text-align: center; text-decoration: none; background: #0d0708; color: #ffffff; font-weight: 700; font-size: 18px; padding: 19px; border-radius: 999px">Claim my 30% on WhatsApp</a>
+<a href="#pricing" style="display: block; margin-top: 14px; text-align: center; color: #ffffff; font-weight: 700">See all discounted prices</a>
+</div>
+</div>
+</div>
+</section>
+</sc-if>
+
 <!-- PRICING -->
 <section id="pricing" style="background: #080405; padding: 110px 0">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px">
@@ -424,20 +490,20 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; align-items: stretch">
 <div style="background: #1a0b0d; border: 1px solid #341418; border-radius: 28px; padding: 34px; display: flex; flex-direction: column">
 <h3 style="margin: 0; font-family: Syne, sans-serif; font-size: 22px">Basic</h3><p style="margin: 6px 0 18px; color: #b9a7a8; font-size: 15px">A quick, eye-catching clip.</p>
-<p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$150</span></p>
+<sc-if value="{{offerOn}}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$105</span><span style="font-size: 20px; font-weight: 700; text-decoration: line-through; opacity: .6">$150</span><span style="border: 1.5px solid currentColor; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px">30% off in December</span></p></sc-if><sc-if value="{{offerOff}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$150</span></p></sc-if>
 <ul style="margin: 0 0 28px; padding-left: 20px; color: #e9dfdf; display: grid; gap: 8px; font-size: 15px; flex: 1"><li>Up to 30-second video</li><li>One animation style</li><li>Background music</li><li>1 revision</li><li>5-day delivery</li></ul>
 <a class="btn" href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%20want%20the%20Basic%20AI%20video%20package" style="text-decoration: none; text-align: center; border: 2px solid #f0444b; color: #f6f1e7; font-weight: 700; padding: 14px; border-radius: 999px">Choose Basic</a>
 </div>
 <div style="background: #e3262f; color: #ffffff; border-radius: 28px; padding: 34px; display: flex; flex-direction: column; position: relative; box-shadow: 0 30px 60px rgba(227,38,47,.28)">
 <span style="position: absolute; top: -14px; right: 26px; background: #f6f1e7; color: #0d0708; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px">Most popular</span>
 <h3 style="margin: 0; font-family: Syne, sans-serif; font-size: 22px">Standard</h3><p style="margin: 6px 0 18px; font-size: 15px; color: #ffe3e4">Story-driven brand content.</p>
-<p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$350</span></p>
+<sc-if value="{{offerOn}}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$245</span><span style="font-size: 20px; font-weight: 700; text-decoration: line-through; opacity: .6">$350</span><span style="border: 1.5px solid currentColor; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px">30% off in December</span></p></sc-if><sc-if value="{{offerOff}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$350</span></p></sc-if>
 <ul style="margin: 0 0 28px; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; flex: 1"><li>Up to 60-second video</li><li>Script and storyboard</li><li>AI voiceover and music</li><li>3 revisions</li><li>Vertical and widescreen versions</li></ul>
 <a class="btn" href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%20want%20the%20Standard%20AI%20video%20package" style="text-decoration: none; text-align: center; background: #0d0708; color: #f6f1e7; font-weight: 700; padding: 16px; border-radius: 999px">Choose Standard</a>
 </div>
 <div style="background: #f6f1e7; color: #0d0708; border-radius: 28px; padding: 34px; display: flex; flex-direction: column">
 <h3 style="margin: 0; font-family: Syne, sans-serif; font-size: 22px">Premium</h3><p style="margin: 6px 0 18px; font-size: 15px; color: #6a4a4b">A cinematic short film.</p>
-<p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$850</span></p>
+<sc-if value="{{offerOn}}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$595</span><span style="font-size: 20px; font-weight: 700; text-decoration: line-through; opacity: .6">$850</span><span style="border: 1.5px solid currentColor; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px">30% off in December</span></p></sc-if><sc-if value="{{offerOff}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$850</span></p></sc-if>
 <ul style="margin: 0 0 28px; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; flex: 1"><li>Up to 3-minute film</li><li>Custom characters and scenes</li><li>Lip-sync voice and sound design</li><li>Unlimited revisions</li><li>Priority delivery and source files</li></ul>
 <a class="btn" href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%20want%20the%20Premium%20AI%20video%20package" style="text-decoration: none; text-align: center; background: #0d0708; color: #f6f1e7; font-weight: 700; padding: 16px; border-radius: 999px">Choose Premium</a>
 </div>
@@ -448,26 +514,25 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; align-items: stretch">
 <div style="background: #1a0b0d; border: 1px solid #341418; border-radius: 28px; padding: 34px; display: flex; flex-direction: column">
 <h3 style="margin: 0; font-family: Syne, sans-serif; font-size: 22px">Basic</h3><p style="margin: 6px 0 18px; color: #b9a7a8; font-size: 15px">A sharp one-page website.</p>
-<p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$250</span></p>
+<sc-if value="{{offerOn}}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$175</span><span style="font-size: 20px; font-weight: 700; text-decoration: line-through; opacity: .6">$250</span><span style="border: 1.5px solid currentColor; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px">30% off in December</span></p></sc-if><sc-if value="{{offerOff}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$250</span></p></sc-if>
 <ul style="margin: 0 0 28px; padding-left: 20px; color: #e9dfdf; display: grid; gap: 8px; font-size: 15px; flex: 1"><li>Landing page on Wix or WordPress</li><li>Mobile-friendly design</li><li>Contact form and WhatsApp button</li><li>1 revision</li><li>5-day delivery</li></ul>
 <a class="btn" href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%20want%20the%20Basic%20website%20package" style="text-decoration: none; text-align: center; border: 2px solid #f0444b; color: #f6f1e7; font-weight: 700; padding: 14px; border-radius: 999px">Choose Basic</a>
 </div>
 <div style="background: #e3262f; color: #ffffff; border-radius: 28px; padding: 34px; display: flex; flex-direction: column; position: relative; box-shadow: 0 30px 60px rgba(227,38,47,.28)">
 <span style="position: absolute; top: -14px; right: 26px; background: #f6f1e7; color: #0d0708; font-size: 13px; font-weight: 700; padding: 6px 14px; border-radius: 999px">Most popular</span>
 <h3 style="margin: 0; font-family: Syne, sans-serif; font-size: 22px">Standard</h3><p style="margin: 6px 0 18px; font-size: 15px; color: #ffe3e4">A full business website.</p>
-<p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$600</span></p>
+<sc-if value="{{offerOn}}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$420</span><span style="font-size: 20px; font-weight: 700; text-decoration: line-through; opacity: .6">$600</span><span style="border: 1.5px solid currentColor; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px">30% off in December</span></p></sc-if><sc-if value="{{offerOff}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$600</span></p></sc-if>
 <ul style="margin: 0 0 28px; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; flex: 1"><li>Up to 6 pages</li><li>WordPress, Wix or Squarespace</li><li>Basic SEO setup</li><li>3 revisions</li><li>Email signup connected</li></ul>
 <a class="btn" href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%20want%20the%20Standard%20website%20package" style="text-decoration: none; text-align: center; background: #0d0708; color: #f6f1e7; font-weight: 700; padding: 16px; border-radius: 999px">Choose Standard</a>
 </div>
 <div style="background: #f6f1e7; color: #0d0708; border-radius: 28px; padding: 34px; display: flex; flex-direction: column">
 <h3 style="margin: 0; font-family: Syne, sans-serif; font-size: 22px">Premium</h3><p style="margin: 6px 0 18px; font-size: 15px; color: #6a4a4b">An online store ready to sell.</p>
-<p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$1,200</span></p>
+<sc-if value="{{offerOn}}" hint-placeholder-val="{{ true }}"><p style="margin: 0 0 22px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$840</span><span style="font-size: 20px; font-weight: 700; text-decoration: line-through; opacity: .6">$1,200</span><span style="border: 1.5px solid currentColor; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px">30% off in December</span></p></sc-if><sc-if value="{{offerOff}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 22px"><span style="font-family: Syne, sans-serif; font-weight: 800; font-size: 46px">$1,200</span></p></sc-if>
 <ul style="margin: 0 0 28px; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; flex: 1"><li>Shopify or WooCommerce store</li><li>Up to 30 products uploaded</li><li>Payments and shipping setup</li><li>Unlimited revisions</li><li>Promo video for launch</li></ul>
 <a class="btn" href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%20want%20the%20Premium%20website%20package" style="text-decoration: none; text-align: center; background: #0d0708; color: #f6f1e7; font-weight: 700; padding: 16px; border-radius: 999px">Choose Premium</a>
 </div>
 </div>
 </sc-if>
-<p style="margin: 22px 0 0; text-align: center; font-size: 13px; color: #a08e8f">Sample prices, edit to your own rates.</p>
 </div>
 </section>
 
@@ -556,7 +621,7 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 <details style="border: 1px solid #341418; background: #1a0b0d; border-radius: 18px; padding: 20px 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 18px">Do I own the final video and website?<span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #e3262f; color: #ffffff; display: grid; place-items: center; font-size: 20px; line-height: 1">+</span></summary><p style="margin: 12px 0 0; color: #e9dfdf">Yes. Once the project is paid in full, the files and the site are yours to use for your business.</p></details>
 <details style="border: 1px solid #341418; background: #1a0b0d; border-radius: 18px; padding: 20px 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 18px">How do I pay?<span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #e3262f; color: #ffffff; display: grid; place-items: center; font-size: 20px; line-height: 1">+</span></summary><p style="margin: 12px 0 0; color: #e9dfdf">Half to start and half on delivery, by bank transfer or international payment. You can also hire me through Upwork or Fiverr for platform protection.</p></details>
 <details style="border: 1px solid #341418; background: #1a0b0d; border-radius: 18px; padding: 20px 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 18px">Do you work with clients outside Nigeria?<span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #e3262f; color: #ffffff; display: grid; place-items: center; font-size: 20px; line-height: 1">+</span></summary><p style="margin: 12px 0 0; color: #e9dfdf">Yes. I work with clients worldwide, communicate on WhatsApp, email or video call, and adjust to your time zone.</p></details>
-<details style="border: 1px solid #341418; background: #1a0b0d; border-radius: 18px; padding: 20px 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 18px">Can you help after the website is live?<span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #e3262f; color: #ffffff; display: grid; place-items: center; font-size: 20px; line-height: 1">+</span></summary><p style="margin: 12px 0 0; color: #e9dfdf">Yes. I offer email marketing, promo videos for launches and monthly website care so your business keeps growing.</p></details>
+<details style="border: 1px solid #341418; background: #1a0b0d; border-radius: 18px; padding: 20px 22px"><summary style="display: flex; justify-content: space-between; align-items: center; gap: 16px; font-weight: 700; font-size: 18px">Can you help after the website is live?<span aria-hidden="true" style="flex: none; width: 34px; height: 34px; border-radius: 50%; background: #e3262f; color: #ffffff; display: grid; place-items: center; font-size: 20px; line-height: 1">+</span></summary><p style="margin: 12px 0 0; color: #e9dfdf">Yes. I offer promo videos for launches and monthly website care so your business keeps growing.</p></details>
 </div>
 </div>
 </section>
@@ -608,6 +673,27 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 <div style="display: flex; justify-content: space-between; align-items: start; gap: 16px"><div><h2 style="margin: 0; font-family: Syne, sans-serif; font-weight: 800; font-size: 32px">Privacy policy</h2><p style="margin: 6px 0 0; color: #b9a7a8; font-size: 14px">Last updated: December 2026</p></div><button type="button" onClick="{{closePolicy}}" aria-label="Close" style="flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #5e2328; background: #0d0708; color: #f6f1e7; font-size: 22px; cursor: pointer">×</button></div>
 <h3 style="margin: 22px 0 6px; font-family: Syne, sans-serif; font-size: 18px; color: #ff5a60">What I collect</h3><p style="margin: 0; color: #e9dfdf">Only what you share with me: your name, contact details (WhatsApp number, email), and information about your business and project.</p><h3 style="margin: 22px 0 6px; font-family: Syne, sans-serif; font-size: 18px; color: #ff5a60">How I use it</h3><p style="margin: 0; color: #e9dfdf">To reply to you, plan and deliver your project, send invoices and, if you agree, share occasional updates or offers.</p><h3 style="margin: 22px 0 6px; font-family: Syne, sans-serif; font-size: 18px; color: #ff5a60">What I never do</h3><p style="margin: 0; color: #e9dfdf">I never sell or rent your information to anyone.</p><h3 style="margin: 22px 0 6px; font-family: Syne, sans-serif; font-size: 18px; color: #ff5a60">Services I use</h3><p style="margin: 0; color: #e9dfdf">Messages go through WhatsApp or email, payments through banks or payment providers, and this website may use hosting and basic analytics. Each of these services has its own privacy policy.</p><h3 style="margin: 22px 0 6px; font-family: Syne, sans-serif; font-size: 18px; color: #ff5a60">How long I keep it</h3><p style="margin: 0; color: #e9dfdf">Project details are kept for as long as needed to support your project and for my business records, then deleted.</p><h3 style="margin: 22px 0 6px; font-family: Syne, sans-serif; font-size: 18px; color: #ff5a60">Your choices</h3><p style="margin: 0; color: #e9dfdf">You can ask me at any time to see, correct or delete the information I hold about you.</p>
 <p style="margin: 26px 0 0; color: #b9a7a8; font-size: 14px">Questions about this policy? Message me on WhatsApp at +234 903 713 8041.</p>
+</div>
+</div>
+</sc-if>
+
+<!-- DEAL POP-UP -->
+<sc-if value="{{dealOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-modal="true" aria-label="December offer: 30% off" onClick="{{closeDeal}}" style="position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.7); display: grid; place-items: center; padding: 16px">
+<div class="popin" onClick="{{stopProp}}" style="box-sizing: border-box; width: min(460px, 100%); max-height: 92vh; overflow-y: auto; border-radius: 30px; background: #f6f1e7; color: #0d0708; box-shadow: 0 40px 100px rgba(0,0,0,.6)">
+<div style="position: relative; background: #e3262f; color: #ffffff; padding: 30px 28px 26px; text-align: center; overflow: hidden">
+<button type="button" onClick="{{closeDeal}}" aria-label="Close offer" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(0,0,0,.25); color: #ffffff; font-size: 24px; cursor: pointer">×</button>
+<img src="assets/me.png" alt="" style="width: 64px; height: 64px; border-radius: 50%; object-fit: cover; border: 3px solid #ffffff">
+<p style="margin: 12px 0 0; font-weight: 700; font-size: 15px">A December gift from Favour</p>
+<p style="margin: 4px 0 0; font-family: Syne, sans-serif; font-weight: 800; font-size: 76px; line-height: .95">30% OFF</p>
+<p style="margin: 6px 0 0; font-weight: 700">every AI video and website</p>
+</div>
+<div style="padding: 24px 28px 28px; text-align: center">
+<p style="margin: 0; color: #3a2a2b">Real estate tours, 3D animation, brand promos and full websites. Message me before 31 December to lock it in.</p>
+<p style="margin: 16px 0 0; font-weight: 700; color: #e3262f">Ends in {{cdShort}}</p>
+<a class="btn" href="https://wa.me/2349037138041?text=Hi%20Favour%2C%20I%20want%20to%20claim%20the%2030%25%20December%20discount" onClick="{{closeDeal}}" style="display: block; margin-top: 16px; text-decoration: none; background: #e3262f; color: #ffffff; font-weight: 700; font-size: 17px; padding: 17px; border-radius: 999px">Claim my 30% on WhatsApp</a>
+<button type="button" onClick="{{closeDeal}}" style="margin-top: 12px; border: 0; background: none; color: #6b5a5b; font: 700 15px 'DM Sans', sans-serif; cursor: pointer; padding: 10px">Maybe later</button>
+</div>
 </div>
 </div>
 </sc-if>
@@ -798,9 +884,22 @@ h2{font-size:clamp(26px,8vw,36px)!important}
 <script>
 
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { tab: 'video', chatOpen: false, call: 0, day: 0, time: -1, policy: '', typed: '', svc: 0 }; }
+  constructor(props) { super(props); this.state = { tab: 'video', chatOpen: false, call: 0, day: 0, time: -1, policy: '', typed: '', svc: 0, dealOpen: false, tick: 0 }; }
   componentDidMount() {
-    const words = ['3D Pixar-style animations', 'brand promo videos', '3D proposal videos', 'Shopify stores', 'WordPress websites', 'emails that sell'];
+    this.clock = setInterval(() => this.setState({ tick: Date.now() }), 1000);
+    const seen = () => { try { return localStorage.getItem('fb_deal_dec26') === '1'; } catch (e) { return !!this.dealShown; } };
+    this.openDeal = () => {
+      if (this.dealShown || seen() || Date.now() >= Date.UTC(2026, 11, 31, 23, 0, 0)) return;
+      if (this.state.chatOpen || this.state.policy) return;
+      this.dealShown = true; try { localStorage.setItem('fb_deal_dec26', '1'); } catch (e) {}
+      this.setState({ dealOpen: true });
+    };
+    this.dealTimer = setTimeout(this.openDeal, 12000);
+    this.onScroll = () => { const h = document.documentElement; if (h.scrollTop > (h.scrollHeight - h.clientHeight) * 0.5) this.openDeal(); };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.dealOpen) this.setState({ dealOpen: false }); };
+    window.addEventListener('keydown', this.onKey);
+    const words = ['3D Pixar-style animations', 'brand promo videos', '3D proposal videos', 'Shopify stores', 'WordPress websites', 'real estate tours'];
     let w = 0, c = 0, del = false, hold = 0;
     this.timer = setInterval(() => {
       const word = words[w];
@@ -810,7 +909,7 @@ class Component extends DCLogic {
       this.setState({ typed: word.slice(0, c) });
     }, 70);
   }
-  componentWillUnmount() { clearInterval(this.timer); }
+  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.clock); clearTimeout(this.dealTimer); window.removeEventListener('scroll', this.onScroll); window.removeEventListener('keydown', this.onKey); }
   renderVals() {
     const base = [
       { n: 'Runway', m: 'Rw', c: '#2b2b2b', logo: 'assets/tool-runway.jpg' }, { n: 'Kling AI', m: 'Kl', c: '#3b5bdb', logo: 'assets/tool-kling.jpg' },
@@ -829,13 +928,18 @@ class Component extends DCLogic {
     for (let k = 1; dl.length < 7; k++) { const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k); if (dt.getDay() !== 0) dl.push(dt); }
     const tl = ['10:00 AM', '12:00 PM', '2:00 PM', '4:00 PM', '6:00 PM', '8:00 PM'];
     const st = this.state;
+    const dealEnd = Date.UTC(2026, 11, 31, 23, 0, 0);
+    const msLeft = Math.max(0, dealEnd - Date.now());
+    const offerOn = msLeft > 0;
+    const left = { d: Math.floor(msLeft / 86400000), h: Math.floor(msLeft / 3600000) % 24, m: Math.floor(msLeft / 60000) % 60, s: Math.floor(msLeft / 1000) % 60 };
+    const pad = (n) => (n < 10 ? '0' : '') + n;
     const dSel = dl[st.day];
     const dText = wdN[dSel.getDay()] + ' ' + dSel.getDate() + ' ' + mN[dSel.getMonth()];
     const tText = st.time >= 0 ? tl[st.time] : '';
     const summary = st.time >= 0 ? ct[st.call].label + ' · ' + dText + ' at ' + tText + ' WAT' : 'Pick a time to continue.';
     const msg = 'Hi Favour, I would like to book a ' + ct[st.call].label + ' on ' + dText + (tText ? ' at ' + tText + ' WAT' : '') + '.';
     const revs = [{"i": "D", "n": "downline_rev", "c": "United Kingdom", "t": "Excellent experience as always. Communication was clear, delivery was fast, and everything was handled professionally. I highly recommend — truly reliable and easy to work with. Favor is truly an expert in what he does. I will use him again and again."}, {"i": "C", "n": "curtisc8m", "c": "United States", "t": "Another great 3D AI animation! The counting animation was fun, clear, and very well done. I especially loved the character consistency and the little block-stacking animation. Fast delivery, great quality, and exactly what I needed. I’ll definitely be back for more!"}, {"i": "J", "n": "james_lukas3", "c": "Canada", "t": "Honestly, you're a genius when it comes to 3D Pixar-style AI animation! The creativity, character consistency, and quality of your work are outstanding. I'm genuinely impressed. You did an amazing job!"}, {"i": "H", "n": "husllyfe", "c": "United States", "t": "I really don’t have the words right now because it was not what I expected. It looks like a Pixar product."}, {"i": "D", "n": "downline_rev", "c": "United Kingdom", "t": "Favor could handle anything as regards WordPress — his knowledge, skill, and professionalism are top-tier. He communicates clearly, works efficiently, and pays great attention to detail. If you're looking for someone who can truly deliver quality WordPress work, Favor is the one to trust. Highly recommended!"}, {"i": "J", "n": "james_lukas3", "c": "Canada", "t": "Excellent experience! The 3D AI animation was beautifully done, with impressive visuals, smooth animation, and great attention to detail. The seller understood my requirements and delivered exactly what I was looking for. Highly recommended for anyone looking for professional 3D AI animation videos."}, {"i": "F", "n": "farisflournoy", "c": "United States", "t": "I was very impressed with how he was able to bring my idea to life. I would definitely be utilizing his service consistently in the future."}, {"i": "M", "n": "maxime18045", "c": "France", "t": "Très bien conforme. En attente, personne rapide et professionnel. Écoute les exigences."}];
-    const svcs = [{"title": "Brand promo videos", "kind": "AI video", "desc": "Ads and launch videos that make people stop scrolling and remember your brand, cut for Instagram, TikTok, YouTube and TV.", "tags": ["Product ads", "Launch videos", "Social media", "UGC-style ads"]}, {"title": "3D Pixar-style animation", "kind": "AI video", "desc": "Lovable 3D characters with consistent faces across every scene, for mascots, explainers and kids’ content.", "tags": ["Mascots", "Explainers", "Kids’ stories", "Character design"]}, {"title": "3D proposal videos", "kind": "AI video", "desc": "Your love story turned into a mini movie, from first meeting to the big question.", "tags": ["Proposals", "Anniversaries", "Weddings", "Birthdays"]}, {"title": "AI films and short stories", "kind": "AI video", "desc": "Story-driven short films and trailers with script, voiceover, music and sound design.", "tags": ["Short films", "Trailers", "Music videos", "Voiceover"]}, {"title": "E-commerce and Shopify stores", "kind": "Website", "desc": "Online stores ready to sell: product pages, payments, shipping and a checkout that converts.", "tags": ["Shopify", "WooCommerce", "Payments", "Product upload"]}, {"title": "WordPress, Wix and Squarespace sites", "kind": "Website", "desc": "Fast, mobile-friendly business websites and landing pages that bring in enquiries.", "tags": ["WordPress", "Wix", "Squarespace", "Landing pages"]}, {"title": "Email marketing", "kind": "Growth", "desc": "Campaigns and automations that turn visitors into buyers and bring past customers back.", "tags": ["Newsletters", "Automations", "Welcome emails", "Promotions"]}];
+    const svcs = [{"title": "Brand promo videos", "kind": "AI video", "desc": "Ads and launch videos that make people stop scrolling and remember your brand, cut for Instagram, TikTok, YouTube and TV.", "tags": ["Product ads", "Launch videos", "Social media", "UGC-style ads"]}, {"title": "Real estate AI videos", "kind": "AI video", "desc": "Property tours, listing reels and agent intros that make buyers stop scrolling and book a viewing.", "tags": ["Listing tours", "Agent intros", "Luxury homes", "Vertical reels"]}, {"title": "3D Pixar-style animation", "kind": "AI video", "desc": "Lovable 3D characters with consistent faces across every scene, for mascots, explainers and kids’ content.", "tags": ["Mascots", "Explainers", "Kids’ stories", "Character design"]}, {"title": "3D proposal videos", "kind": "AI video", "desc": "Your love story turned into a mini movie, from first meeting to the big question.", "tags": ["Proposals", "Anniversaries", "Weddings", "Birthdays"]}, {"title": "AI films and short stories", "kind": "AI video", "desc": "Story-driven short films and trailers with script, voiceover, music and sound design.", "tags": ["Short films", "Trailers", "Music videos", "Voiceover"]}, {"title": "E-commerce and Shopify stores", "kind": "Website", "desc": "Online stores ready to sell: product pages, payments, shipping and a checkout that converts.", "tags": ["Shopify", "WooCommerce", "Payments", "Product upload"]}, {"title": "WordPress, Wix and Squarespace sites", "kind": "Website", "desc": "Fast, mobile-friendly business websites and landing pages that bring in enquiries.", "tags": ["WordPress", "Wix", "Squarespace", "Landing pages"]}];
     const isVideo = this.state.tab === 'video';
     return {
       tools: base.concat(base).map((t) => ({ ...t, hasLogo: !!t.logo, noLogo: !t.logo })),
@@ -845,6 +949,12 @@ class Component extends DCLogic {
       showVideo: () => this.setState({ tab: 'video' }),
       showWeb: () => this.setState({ tab: 'web' }),
       chatOpen: this.state.chatOpen,
+      offerOn: offerOn, offerOff: !offerOn,
+      cdD: pad(left.d), cdH: pad(left.h), cdM: pad(left.m), cdS: pad(left.s),
+      cdShort: left.d + 'd ' + pad(left.h) + 'h ' + pad(left.m) + 'm',
+      dealOpen: st.dealOpen && offerOn,
+      closeDeal: () => this.setState({ dealOpen: false }),
+      stopProp: (e) => e.stopPropagation(),
       toggleChat: () => this.setState({ chatOpen: !this.state.chatOpen }),
       callTypes: ct.map((c, i) => ({ ...c, ...on(i === st.call), pick: () => this.setState({ call: i }) })),
       days: dl.map((d, i) => ({ wd: wdN[d.getDay()], num: d.getDate(), ...on(i === st.day), pick: () => this.setState({ day: i }) })),
