@@ -1,10 +1,45 @@
-// December offer: while the 30% deal runs, link previews show the deal image.
-// From 1 January 2027 (Lagos time) /share.jpg serves the normal preview automatically.
-export const config = { matcher: '/share.jpg' };
+// 1) December offer: link previews show the deal image until 31 Dec 2026 (Lagos time).
+// 2) Visitor alerts: each real visit to the homepage sends a push notification to Favour's phone (ntfy app).
+//    Only country, city, device and where they came from are sent - never IP addresses.
+export const config = { matcher: ['/share.jpg', '/'] };
 
-export default function middleware(request) {
-  if (Date.now() < Date.UTC(2026, 11, 31, 23, 0, 0)) {
-    const url = new URL('/assets/share-deal.jpg', request.url);
-    return new Response(null, { headers: { 'x-middleware-rewrite': url.toString() } });
+const TOPIC = 'favour-site-85378e4f47b0';
+const BOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|curl|wget|python|headless|lighthouse|vercel|monitor|bingpreview|google|bing|yandex|baidu|duckduck|semrush|ahrefs|gpt|claude|perplexity/i;
+
+function visitAlert(request) {
+  const ua = request.headers.get('user-agent') || '';
+  if (!ua || BOT.test(ua)) return null;
+  if (request.method !== 'GET') return null;
+  const purpose = (request.headers.get('purpose') || request.headers.get('sec-purpose') || '');
+  if (/prefetch|prerender/i.test(purpose)) return null;
+  const dec = (v) => { try { return decodeURIComponent(v || ''); } catch (e) { return v || ''; } };
+  const country = request.headers.get('x-vercel-ip-country') || '';
+  const city = dec(request.headers.get('x-vercel-ip-city'));
+  const names = (() => { try { return new Intl.DisplayNames(['en'], { type: 'region' }); } catch (e) { return null; } })();
+  const countryName = country && names ? (names.of(country) || country) : (country || 'an unknown country');
+  const device = /mobile|android|iphone|ipad/i.test(ua) ? 'mobile' : 'computer';
+  let from = 'direct visit';
+  const ref = request.headers.get('referer') || '';
+  if (ref) { try { const h = new URL(ref).hostname.replace(/^www\./, ''); if (!/balogunfavour\.vercel\.app$/.test(h)) from = h; } catch (e) {} }
+  const where = city ? city + ', ' + countryName : countryName;
+  return fetch('https://ntfy.sh/' + TOPIC, {
+    method: 'POST',
+    body: 'Someone opened your website from ' + where + ', on ' + device + ' (' + from + ').',
+    headers: { 'Title': 'New website visitor', 'Tags': 'eyes', 'Click': 'https://balogunfavour.vercel.app/' }
+  }).catch(() => {});
+}
+
+export default async function middleware(request, context) {
+  const url = new URL(request.url);
+  if (url.pathname === '/share.jpg') {
+    if (Date.now() < Date.UTC(2026, 11, 31, 23, 0, 0)) {
+      return new Response(null, { headers: { 'x-middleware-rewrite': new URL('/assets/share-deal.jpg', request.url).toString() } });
+    }
+    return;
+  }
+  const p = visitAlert(request);
+  if (p) {
+    if (context && typeof context.waitUntil === 'function') context.waitUntil(p);
+    else await p;
   }
 }
