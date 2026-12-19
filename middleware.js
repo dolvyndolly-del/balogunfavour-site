@@ -27,7 +27,7 @@ function visitAlert(request) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Origin': 'https://balogunfavour.vercel.app', 'Referer': 'https://balogunfavour.vercel.app/' },
     body: JSON.stringify({ _subject: 'New website visitor from ' + where, _template: 'table', _captcha: 'false', visitor_location: where, device: device, came_from: from, time: when })
-  }).catch(() => {});
+  }).then(async (r) => { console.log('visit-alert', r.status, (await r.text()).slice(0, 200)); }).catch((e) => { console.log('visit-alert error', String(e)); });
 }
 
 export default async function middleware(request, context) {
