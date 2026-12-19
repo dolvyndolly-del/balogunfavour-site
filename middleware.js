@@ -1,9 +1,9 @@
 // 1) December offer: link previews show the deal image until 31 Dec 2026 (Lagos time).
-// 2) Visitor alerts: each real visit to the homepage sends a push notification to Favour's phone (ntfy app).
+// 2) Visitor alerts: each real visit to the homepage sends an email to Favour's Gmail (through FormSubmit).
 //    Only country, city, device and where they came from are sent - never IP addresses.
 export const config = { matcher: ['/share.jpg', '/'] };
 
-const TOPIC = 'favour-site-85378e4f47b0';
+const LEAD_EMAIL = 'balogunfavour2026@gmail.com';
 const BOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp|telegram|preview|curl|wget|python|headless|lighthouse|vercel|monitor|bingpreview|google|bing|yandex|baidu|duckduck|semrush|ahrefs|gpt|claude|perplexity/i;
 
 function visitAlert(request) {
@@ -22,10 +22,11 @@ function visitAlert(request) {
   const ref = request.headers.get('referer') || '';
   if (ref) { try { const h = new URL(ref).hostname.replace(/^www\./, ''); if (!/balogunfavour\.vercel\.app$/.test(h)) from = h; } catch (e) {} }
   const where = city ? city + ', ' + countryName : countryName;
-  return fetch('https://ntfy.sh/' + TOPIC, {
+  const when = new Date().toLocaleString('en-GB', { timeZone: 'Africa/Lagos', dateStyle: 'medium', timeStyle: 'short' }) + ' (Lagos time)';
+  return fetch('https://formsubmit.co/ajax/' + LEAD_EMAIL, {
     method: 'POST',
-    body: 'Someone opened your website from ' + where + ', on ' + device + ' (' + from + ').',
-    headers: { 'Title': 'New website visitor', 'Tags': 'eyes', 'Click': 'https://balogunfavour.vercel.app/' }
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Origin': 'https://balogunfavour.vercel.app', 'Referer': 'https://balogunfavour.vercel.app/' },
+    body: JSON.stringify({ _subject: 'New website visitor from ' + where, _template: 'table', _captcha: 'false', visitor_location: where, device: device, came_from: from, time: when })
   }).catch(() => {});
 }
 
